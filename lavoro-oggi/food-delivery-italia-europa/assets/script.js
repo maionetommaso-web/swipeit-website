@@ -49,4 +49,23 @@
   }
   window.addEventListener('hashchange', revealSource);
   revealSource();
+
+  // Keep the App Store link usable even if measurement is unavailable.
+  const article = location.pathname.split('/')[2];
+  function recordStoreClick(event) {
+    if (event.defaultPrevented || (event.type === 'auxclick' && event.button !== 1)) return;
+    const placement = event.currentTarget.dataset.store;
+    fetch('/api/store-click', {
+      method: 'POST',
+      body: JSON.stringify({ article, placement }),
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'omit',
+      referrerPolicy: 'origin',
+      keepalive: true
+    }).catch(() => {});
+  }
+  document.querySelectorAll('a[data-store]').forEach(link => {
+    link.addEventListener('click', recordStoreClick);
+    link.addEventListener('auxclick', recordStoreClick);
+  });
 })();

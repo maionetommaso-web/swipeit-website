@@ -19,8 +19,52 @@
 
 .brand span, h1 em, .footer-title em { color: var(--rust); }
 
-.app-link { background: #b94f24; color: #fff; }
-.app-link:hover { background: #ad4820; color: #fff; }
+.jobmatch-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  min-height: 48px;
+  padding: 10px 19px;
+  border-radius: 10px;
+  color: #fff;
+  background: #161513;
+  font: 400 16px/1.2 var(--body);
+  text-decoration: none;
+}
+.jobmatch-download:hover { background: #883815; color: #fff; }
+.jobmatch-download:focus-visible { outline: 3px solid var(--rust-light); outline-offset: 3px; }
+.jobmatch-download svg { display: block; margin-right: 11px; width: 30px; height: 30px; fill: currentColor; stroke: none; }
+.jobmatch-download strong, .jobmatch-download small { display: block; color: inherit; }
+.jobmatch-download strong { font-weight: 700; }
+.jobmatch-download small { font-size: 12px; }
+.jobmatch-download span { display: grid; gap: 2px; }
+.top-nav .jobmatch-download { font-size: 15px; padding: 8px 16px; }
+.jobmatch-box {
+  padding: clamp(22px, 4vw, 40px);
+  margin-bottom: 48px;
+  border-top: 4px solid var(--rust);
+  background: var(--surface-high);
+}
+.story .jobmatch-box h2 { margin: 0 0 12px; }
+.story .jobmatch-box p { max-width: 57ch; margin: 0 0 22px; font: 400 17px/1.55 var(--body); }
+@media (max-width: 800px) {
+  .top-nav .jobmatch-download { font-size: 14px; padding: 7px 12px; }
+  .top-nav .jobmatch-download svg { width: 24px; height: 24px; margin-right: 7px; }
+}
+@media (max-width: 460px) {
+  .nav-inner {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 0 6px;
+  }
+  .nav-inner .brand { align-self: end; }
+  .nav-inner .publication { align-self: start; border: 0; padding: 0; }
+  .nav-inner .top-nav { grid-column: 2; grid-row: 1 / 3; }
+  .jobmatch-box .jobmatch-download { padding: 10px 12px; font-size: 15px; }
+  .jobmatch-box .jobmatch-download svg { margin-right: 7px; }
+  .story .jobmatch-box p { font-size: 16px; }
+}
 
 ::selection { background: #f2d6c8; color: var(--text); }
 ::-webkit-scrollbar-thumb { background: #b9ac90; }
@@ -74,4 +118,10 @@
 @media (max-width: 600px) {
   .stacked-bar { height: 58px; }
   .stacked-segment { font-size: 9px; }
+}
+
+@media (max-width: 350px) {
+  .nav-inner { width: calc(100% - 24px); }
+  .jobmatch-box .jobmatch-download { font-size: 14px; padding: 10px; }
+  .jobmatch-box .jobmatch-download svg { width: 23px; height: 23px; }
 }
